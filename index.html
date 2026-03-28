@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aushadhi Bridge | AI Prescription Reader</title>
+    <meta name="description" content="A Gemini-powered App parsing messy handwritten prescriptions into affordable generics and local language instructions.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow green-glow"></div>
+        <div class="glow blue-glow"></div>
+    </div>
+    
+    <main class="container">
+        <header class="app-header">
+            <div class="logo-container">
+                <span class="logo-icon">🌿</span>
+                <h1>Aushadhi <span class="text-accent">Bridge</span></h1>
+            </div>
+            <p class="subtitle">Turning doctor scribbles into affordable generics & clear vernacular care.</p>
+        </header>
+
+        <section class="config-panel glass-panel">
+            <div class="panel-header">
+                <h3><span class="icon">⚙️</span> API Configuration</h3>
+                <span class="tag">Local Only</span>
+            </div>
+            <div class="input-row">
+                <input type="password" id="gemini-key" class="glass-input" placeholder="Google Gemini API Key (Required)">
+                <input type="password" id="gmaps-key" class="glass-input" placeholder="Google Maps API Key (Optional)">
+            </div>
+            <p class="help-text">Your API keys are stored locally in the browser.</p>
+        </section>
+
+        <section class="main-content">
+            <!-- Input Column -->
+            <div class="input-section glass-panel">
+                <div class="panel-header">
+                    <h2>1. Submit Prescription</h2>
+                </div>
+                
+                <div class="file-upload-wrapper" role="button" aria-label="Upload prescription image">
+                    <input type="file" id="prescription-img" accept="image/*" class="file-input" aria-label="Choose prescription image file" />
+                    <div class="upload-ui" id="upload-ui">
+                        <span class="icon" aria-hidden="true">📸</span>
+                        <p>Upload handwritten prescription</p>
+                        <img id="image-preview" class="hidden image-preview" alt="Preview of uploaded prescription" />
+                    </div>
+                </div>
+
+                <textarea id="symptom-input" class="glass-textarea" aria-label="Optional Patient Voice or Text Notes" placeholder="(Optional) Patient Voice/Text Notes. e.g., 'mujhe khaasi aur bukhar hai, dawai kaise lu hindi me batao'"></textarea>
+                
+                <div class="language-select">
+                    <label for="lang-select">Preferred Output Language:</label>
+                    <select id="lang-select" class="glass-select" aria-label="Select output language">
+                        <option value="Hindi">Hindi</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="English">English</option>
+                    </select>
+                </div>
+
+                <div class="action-footer">
+                    <button id="analyze-btn" class="primary-btn pulse-anim" aria-label="Digitize and Find Generics">
+                        <span class="icon" aria-hidden="true">✨</span> Digitize & Find Generics
+                    </button>
+                    <div id="loader" class="loader hidden" role="status" aria-label="Loading"></div>
+                </div>
+            </div>
+
+            <!-- Output Column -->
+            <div class="output-section glass-panel disabled" id="output-panel" aria-live="polite">
+                <div class="panel-header">
+                    <h2>2. Structured Treatment Plan</h2>
+                    <span class="abdm-badge hidden" id="abdm-badge" aria-label="ABDM Verified Match">✓ ABDM Verified Match</span>
+                </div>
+                
+                <div id="status-card" class="status-card awaiting" role="status">
+                    Waiting for prescription scan...
+                </div>
+
+                <div class="results-grid hidden" id="results-grid">
+                    
+                    <!-- Translated Instructions -->
+                    <div class="dashboard-card action-card full-width">
+                        <h3><span class="icon">🗣️</span> Usage Instructions (<span id="output-lang-label">Dialect</span>)</h3>
+                        <div class="vernacular-text" id="vernacular-instructions">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Extracted Medicine Table -->
+                    <div class="dashboard-card table-card full-width">
+                        <h3><span class="icon">💊</span> Extracted Medicines & Generic Alternatives</h3>
+                        <div class="table-responsive">
+                            <table class="medicine-table">
+                                <thead>
+                                    <tr>
+                                        <th>Prescribed (Branded)</th>
+                                        <th>Generic Equivalent</th>
+                                        <th>Purpose</th>
+                                        <th>Est. Savings (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="medicine-tbody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Map Integration -->
+                    <div class="dashboard-card full-width map-card">
+                        <h3><span class="icon">🏥</span> Nearest Jan Aushadhi Kendra</h3>
+                        <div id="map-container" class="map-placeholder">
+                            <p>Connecting to Google Location Services...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="app-footer">
+            <p>PromptWars Challenge | Vertical: Jan Aushadhi & Vernacular Health Bridge | Size optimized (< 10MB)</p>
+        </footer>
+    </main>
+
+    <script src="main.js?v=3" defer></script>
+    <script>
+        window.initMapCallback = function() {
+            window.dispatchEvent(new Event('google-maps-loaded'));
+        }
+    </script>
+</body>
+</html>
